@@ -17,9 +17,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 #v7.1.0
+      # Go version: the newest patch of go.mod's minor version that is at least 7 days old.
+      # See .github/scripts/resolve-go-version.sh.
+      - name: Resolve Go version
+        id: go-version
+        run: .github/scripts/resolve-go-version.sh >> "$GITHUB_OUTPUT"
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 #v7.1.0
         with:
-          go-version-file: go.mod
+          go-version: ${{ steps.go-version.outputs.version }}
 
       - name: Restore bootstrap cache
         id: bootstrap-cache
